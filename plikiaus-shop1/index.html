@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plikiaus_Shop - Premium Subscriptions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --smurf-blue: #0066CC;
+            --smurf-dark: #004499;
+            --smurf-light: #4D94FF;
+            --bg-dark: #0a0e27;
+            --bg-card: #151b3d;
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --accent: #00d4ff;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --danger: #f56565;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4b 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(0, 102, 204, 0.1);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { bottom: -100px; transform: translateX(0); }
+            50% { transform: translateX(100px); }
+            100% { bottom: 1080px; transform: translateX(-200px); }
+        }
+
+        nav {
+            background: rgba(21, 27, 61, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--smurf-blue);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .discord-btn {
+            background: #5865F2;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .discord-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(88, 101, 242, 0.4);
+        }
+
+        .admin-toggle {
+            background: transparent;
+            border: 2px solid var(--smurf-blue);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .admin-toggle:hover {
+            background: var(--smurf-blue);
+            color: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 5% 50px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .hero-logo {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.4); }
+            50% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.6); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3)); }
+            to { filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6)); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            min-width: 150px;
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            display: block;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin: 3rem 0 2rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            color: var(--gold);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            color: var(--text-secondary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--smurf-blue);
+            color: white;
+            border-color: var(--smurf-blue);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(0, 102, 204, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--smurf-blue), var(--gold));
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 102, 204, 0.3);
+            border-color: var(--gold);
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .product-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--success);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(72, 187, 120, 0.3);
+        }
+
+        .product-price span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .features-list li {
+            padding: 0.2rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--smurf-blue), var(--smurf-dark));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(0, 102, 204, 0.4);
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid var(--gold);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--danger);
+        }
+
+        .checkout-form h2 {
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-option {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--smurf-blue);
+            background: rgba(0, 102, 204, 0.1);
+        }
+
+        .payment-option.selected {
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .payment-info {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border: 1px dashed var(--gold);
+        }
+
+        .payment-label {
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .payment-address {
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            color: var(--accent);
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.8rem;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+        }
+
+        .paypal-info {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .promo-code {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .promo-code input {
+            flex: 1;
+        }
+
+        .apply-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--smurf-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .apply-btn:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        .submit-order {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--success), #38a169);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-order:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(72, 187, 120, 0.4);
+        }
+
+        .admin-panel {
+            display: none;
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid var(--gold);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+        }
+
+        .admin-tab.active {
+            background: var(--gold);
+            color: black;
+            border-color: var(--gold);
+            font-weight: bold;
+        }
+
+        .admin-tab:hover:not(.active) {
+            border-color: var(--gold);
+            color: white;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .order-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--warning);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .order-item.confirmed {
+            border-left-color: var(--success);
+        }
+
+        .order-info h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .order-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-confirm {
+            padding: 0.5rem 1rem;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-confirm:hover {
+            background: #38a169;
+        }
+
+        .btn-delete {
+            padding: 0.5rem 1rem;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-delete:hover {
+            background: #c53030;
+        }
+
+        .product-editor {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .editor-card {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .editor-card h3 {
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .promo-generator {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(255, 215, 0, 0.1));
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px dashed var(--gold);
+            text-align: center;
+        }
+
+        .generated-code {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin: 1rem 0;
+            font-family: monospace;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--bg-card);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--success);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            margin-top: 4rem;
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { gap: 1rem; }
+            .stats-bar { gap: 1rem; }
+            .payment-methods { grid-template-columns: 1fr; }
+            .hero-logo { width: 150px; height: 150px; }
+            .logo img { width: 50px; height: 50px; }
+            .logo-title { font-size: 1.1rem; }
+            .products-grid { grid-template-columns: 1fr; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="showSection('store')">
+                <img src="/mnt/kimi/upload/441211B2-B2EC-4B82-AC2B-2F64465D7A0B.jpg" alt="Plikiaus_Shop Logo">
+                <div class="logo-text">
+                    <span class="logo-title">Plikiaus_Shop</span>
+                    <span class="logo-subtitle">Premium Subscriptions</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('store')">Store</a>
+                <a href="#" onclick="showSection('faq')">FAQ</a>
+                <a href="https://discord.gg/yourserver" target="_blank" class="discord-btn">
+                    <span>💬</span> Join Discord
+                </a>
+                <button class="admin-toggle" onclick="toggleAdmin()">🔒 Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero" id="store">
+            <img src="/mnt/kimi/upload/441211B2-B2EC-4B82-AC2B-2F64465D7A0B.jpg" alt="Plikiaus_Shop" class="hero-logo">
+            <h1>Plikiaus_Shop</h1>
+            <p>Premium streaming, VPN, gaming & educational accounts at unbeatable prices. Maximum €2.00 - Quality guaranteed!</p>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">30+</span>
+                    <span class="stat-label">Products</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">€2</span>
+                    <span class="stat-label">Max Price</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support</span>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title">🔥 All Subscriptions</h2>
+        
+        <div class="category-filter">
+            <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="filter-btn" onclick="filterProducts('streaming')">Streaming</button>
+            <button class="filter-btn" onclick="filterProducts('vpn')">VPN</button>
+            <button class="filter-btn" onclick="filterProducts('gaming')">Gaming</button>
+            <button class="filter-btn" onclick="filterProducts('education')">Education</button>
+            <button class="filter-btn" onclick="filterProducts('music')">Music</button>
+            <button class="filter-btn" onclick="filterProducts('other')">Other</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h2>🎛️ Plikiaus_Shop Admin Dashboard</h2>
+                <button onclick="toggleAdmin()" style="background: var(--danger); color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Close</button>
+            </div>
+
+            <div class="admin-tabs">
+                <div class="admin-tab active" onclick="switchAdminTab('orders')">📦 Orders</div>
+                <div class="admin-tab" onclick="switchAdminTab('products')">📝 Edit Products</div>
+                <div class="admin-tab" onclick="switchAdminTab('promo')">🎟️ Promo Codes</div>
+                <div class="admin-tab" onclick="switchAdminTab('stats')">📊 Statistics</div>
+            </div>
+
+            <div class="admin-section active" id="orders-section">
+                <h3>Pending Confirmations</h3>
+                <div class="orders-list" id="ordersList"></div>
+            </div>
+
+            <div class="admin-section" id="products-section">
+                <div class="product-editor" id="productEditor"></div>
+            </div>
+
+            <div class="admin-section" id="promo-section">
+                <div class="promo-generator">
+                    <h3>Generate Promo Code</h3>
+                    <p>Create discount codes for marketing campaigns</p>
+                    <div class="form-group" style="max-width: 300px; margin: 1rem auto;">
+                        <label>Discount Percentage</label>
+                        <select id="discountAmount" style="width: 100%;">
+                            <option value="10">10% OFF</option>
+                            <option value="20">20% OFF</option>
+                            <option value="25">25% OFF</option>
+                            <option value="50">50% OFF</option>
+                        </select>
+                    </div>
+                    <button class="buy-btn" onclick="generatePromoCode()" style="max-width: 300px; margin: 0 auto;">Generate Code</button>
+                    <div class="generated-code" id="generatedCode" style="display: none;"></div>
+                    <div id="activePromos" style="margin-top: 2rem; text-align: left;"></div>
+                </div>
+            </div>
+
+            <div class="admin-section" id="stats-section">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalRevenue">€0</span>
+                        <span class="stat-label">Total Revenue</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="pendingOrders">0</span>
+                        <span class="stat-label">Pending Orders</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="completedOrders">0</span>
+                        <span class="stat-label">Completed Orders</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckout()">×</span>
+            <div class="checkout-form">
+                <h2>Complete Your Purchase</h2>
+                <div id="checkoutProductInfo"></div>
+                
+                <div class="form-group">
+                    <label>Email Address (Product will be sent here)</label>
+                    <input type="email" id="customerEmail" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="payment-methods">
+                        <div class="payment-option selected" onclick="selectPayment('btc')">
+                            <span style="font-size: 1.5rem;">₿</span>
+                            <div>Bitcoin</div>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment('ltc')">
+                            <span style="font-size: 1.5rem;">Ł</span>
+                            <div>Litecoin</div>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment('sol')">
+                            <span style="font-size: 1.5rem;">◎</span>
+                            <div>Solana</div>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment('paypal')">
+                            <span style="font-size: 1.5rem;">P</span>
+                            <div>PayPal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="paymentDetails" class="payment-info" style="display: none;">
+                    <span class="payment-label" id="paymentLabel"></span>
+                    <div class="payment-address" id="paymentAddress"></div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">
+                        Send exact amount. Click "Submit Order" after payment. Admin will confirm within 24h.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label>Promo Code (Optional)</label>
+                    <div class="promo-code">
+                        <input type="text" id="promoInput" placeholder="Enter code">
+                        <button class="apply-btn" onclick="applyPromo()">Apply</button>
+                    </div>
+                    <div id="promoMessage" style="color: var(--success); font-size: 0.9rem; display: none;"></div>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Subtotal:</span>
+                        <span id="subtotalPrice">€0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: var(--success); display: none;" id="discountRow">
+                        <span>Discount:</span>
+                        <span id="discountAmount">-€0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.5rem;">
+                        <span>Total:</span>
+                        <span id="totalPrice">€0.00</span>
+                    </div>
+                </div>
+
+                <button class="submit-order" onclick="submitOrder()">Submit Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <footer>
+        <img src="/mnt/kimi/upload/441211B2-B2EC-4B82-AC2B-2F64465D7A0B.jpg" alt="Plikiaus_Shop" class="footer-logo">
+        <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Plikiaus_Shop</h3>
+        <p style="color: var(--text-secondary);">Premium subscriptions at affordable prices</p>
+        <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 0.9rem;">
+            <a href="https://discord.gg/yourserver" style="color: var(--accent);">Join our Discord</a> for support
+        </p>
+    </footer>
+
+    <script>
+        const paymentAddresses = {
+            btc: {
+                label: "Bitcoin (BTC) Address:",
+                address: "bc1q5cdk2xm5ugt0s2kunumvjkh66wqpjat8lpfvke"
+            },
+            ltc: {
+                label: "Litecoin (LTC) Address:",
+                address: "ltc1qd0v05cnzd6wln8yxh9ljtqs6speq3s8758w5ce"
+            },
+            sol: {
+                label: "Solana (SOL) Address:",
+                address: "F4W7hxMp5cEZooH4jzXaeBwuurhEkb3rbuTcGtAsu1Bi"
+            },
+            paypal: {
+                label: "PayPal Email:",
+                address: "plikassmurfas@gmail.com",
+                isPayPal: true
+            }
+        };
+
+        let products = [
+            // Streaming
+            { id: 1, name: "Netflix Premium", category: "streaming", description: "4K UHD | 4 Screens | 30 Days", price: 2.00, icon: "🎬", features: ["4K Ultra HD", "4 Screens", "Mobile Downloads"] },
+            { id: 2, name: "Disney+ Premium", category: "streaming", description: "4K | 4 Screens | 30 Days", price: 2.00, icon: "✨", features: ["Marvel & Star Wars", "Pixar", "National Geographic"] },
+            { id: 3, name: "HBO Max", category: "streaming", description: "4K | 3 Screens | 30 Days", price: 1.80, icon: "🎭", features: ["Warner Bros", "DC Universe", "Same Day Movies"] },
+            { id: 4, name: "Hulu + Live TV", category: "streaming", description: "Live TV | 2 Screens | 30 Days", price: 2.00, icon: "📺", features: ["Live Sports", "News", "Entertainment"] },
+            { id: 5, name: "Amazon Prime", category: "streaming", description: "4K | 3 Screens | 30 Days", price: 1.50, icon: "📦", features: ["Prime Video", "Free Shipping", "Prime Music"] },
+            { id: 6, name: "Apple TV+", category: "streaming", description: "4K | 6 Family | 30 Days", price: 1.20, icon: "🍎", features: ["Originals", "Family Sharing", "Ad Free"] },
+            { id: 7, name: "Paramount+", category: "streaming", description: "4K | 2 Screens | 30 Days", price: 1.50, icon: "🎪", features: ["CBS Shows", "Sports", "Movies"] },
+            { id: 8, name: "Peacock Premium", category: "streaming", description: "HD | 3 Screens | 30 Days", price: 1.00, icon: "🦚", features: ["NBC Shows", "Sports", "WWE"] },
+            { id: 9, name: "Crunchyroll Mega", category: "streaming", description: "Anime | No Ads | 30 Days", price: 1.20, icon: "🍥", features: ["Simulcasts", "No Ads", "Manga"] },
+            { id: 10, name: "Funimation", category: "streaming", description: "Anime | Dubbed | 30 Days", price: 1.00, icon: "🎌", features: ["English Dubs", "Subbed", "Exclusive"] },
+            
+            // VPN
+            { id: 11, name: "NordVPN", category: "vpn", description: "5000+ Servers | 6 Devices", price: 1.80, icon: "🔒", features: ["No Logs", "P2P Support", "Double VPN"] },
+            { id: 12, name: "ExpressVPN", category: "vpn", description: "Ultra Fast | 5 Devices", price: 1.90, icon: "⚡", features: ["Lightway Protocol", "Kill Switch", "24/7 Support"] },
+            { id: 13, name: "Surfshark", category: "vpn", description: "Unlimited Devices", price: 1.50, icon: "🦈", features: ["CleanWeb", "MultiHop", "NoBorders"] },
+            { id: 14, name: "CyberGhost", category: "vpn", description: "7000+ Servers | 7 Devices", price: 1.40, icon: "👻", features: ["Streaming Optimized", "No Logs", "45 Days Money Back"] },
+            { id: 15, name: "ProtonVPN", category: "vpn", description: "Secure Core | 10 Devices", price: 1.60, icon: "🔐", features: ["Swiss Privacy", "Secure Core", "NetShield"] },
+            { id: 16, name: "IPVanish", category: "vpn", description: "Unlimited Bandwidth", price: 1.30, icon: "🛡️", features: ["SugarSync", " SOCKS5 Proxy", "No Logs"] },
+            
+            // Gaming
+            { id: 17, name: "Xbox Game Pass", category: "gaming", description: "Ultimate | 100+ Games", price: 2.00, icon: "🎮", features: ["EA Play", "Cloud Gaming", "Live Gold"] },
+            { id: 18, name: "PlayStation Plus", category: "gaming", description: "Extra | Monthly Games", price: 1.80, icon: "🎯", features: ["Online Play", "Game Catalog", "Classics"] },
+            { id: 19, name: "Nintendo Switch", category: "gaming", description: "Online + Expansion", price: 1.50, icon: "🕹️", features: ["NES & SNES", "N64 Games", "DLC Packs"] },
+            { id: 20, name: "Steam Wallet", category: "gaming", description: "€10 Credit | Instant", price: 1.50, icon: "🎲", features: ["Any Game", "DLC", "In-Game Items"] },
+            { id: 21, name: "GeForce NOW", category: "gaming", description: "Priority | RTX ON", price: 1.20, icon: "🖥️", features: ["6 Hour Sessions", "RTX 4080", "No Queue"] },
+            { id: 22, name: "EA Play Pro", category: "gaming", description: "All EA Games | PC", price: 1.80, icon: "🏆", features: ["New Releases", "Pro Editions", "10% Discount"] },
+            { id: 23, name: "Ubisoft+", category: "gaming", description: "Premium | All Games", price: 1.70, icon: "🗡️", features: ["Day 1 Releases", "DLC Included", "Cross Platform"] },
+            
+            // Education
+            { id: 24, name: "Skillshare", category: "education", description: "Premium | 30k+ Classes", price: 1.50, icon: "📚", features: ["Creative Arts", "Business", "Technology"] },
+            { id: 25, name: "Coursera Plus", category: "education", description: "3000+ Courses", price: 2.00, icon: "🎓", features: ["Certificates", "Top Universities", "Unlimited Access"] },
+            { id: 26, name: "MasterClass", category: "education", description: "All Classes | 150+", price: 1.80, icon: "🌟", features: ["Celebrity Teachers", "HD Video", "Workbooks"] },
+            { id: 27, name: "Duolingo Plus", category: "education", description: "All Languages | No Ads", price: 1.00, icon: "🦉", features: ["Offline Mode", "Unlimited Hearts", "Progress Tracking"] },
+            { id: 28, name: "LinkedIn Learning", category: "education", description: "16k+ Courses", price: 1.40, icon: "💼", features: ["Business Skills", "Tech Skills", "Certificates"] },
+            { id: 29, name: "Canva Pro", category: "education", description: "Design Tool | Team", price: 1.20, icon: "🎨", features: ["Brand Kit", "Magic Resize", "100GB Storage"] },
+            
+            // Music & Other
+            { id: 30, name: "Spotify Family", category: "music", description: "6 Members | HiFi", price: 1.50, icon: "🎵", features: ["No Ads", "Offline", "Group Session"] },
+            { id: 31, name: "Apple Music", category: "music", description: "Family | 6 Members", price: 1.40, icon: "🎸", features: ["Lossless Audio", "Spatial Audio", "100M Songs"] },
+            { id: 32, name: "Tidal HiFi", category: "music", description: "Master Quality | 1 Month", price: 1.20, icon: "🎧", features: ["MQA Quality", "360 Audio", "Exclusive Content"] },
+            { id: 33, name: "YouTube Premium", category: "music", description: "No Ads | Music | 1 Month", price: 1.30, icon: "📱", features: ["Background Play", "Downloads", "YouTube Music"] },
+            { id: 34, name: "Adobe Creative", category: "other", description: "All Apps | 20+ Apps", price: 2.00, icon: "🖌️", features: ["Photoshop", "Premiere Pro", "100GB Cloud"] },
+            { id: 35, name: "Microsoft 365", category: "other", description: "Family | 6 Users", price: 1.50, icon: "📎", features: ["Office Apps", "1TB OneDrive", "Teams"] }
+        ];
+
+        let orders = JSON.parse(localStorage.getItem('plikiausOrders')) || [];
+        let promoCodes = JSON.parse(localStorage.getItem('plikiausPromos')) || [];
+        let currentProduct = null;
+        let currentPayment = 'btc';
+        let currentDiscount = 0;
+        let isAdmin = false;
+        let currentFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            createBubbles();
+            renderProducts();
+            updateStats();
+        });
+
+        function createBubbles() {
+            const container = document.getElementById('bgAnimation');
+            for (let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.width = bubble.style.height = Math.random() * 60 + 20 + 'px';
+                bubble.style.animationDuration = Math.random() * 10 + 10 + 's';
+                bubble.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(bubble);
+            }
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filtered = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+            
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card fade-in">
+                    <div class="product-category">${product.category}</div>
+                    <div class="product-icon">${product.icon}</div>
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-desc">${product.description}</p>
+                    <div class="product-price">€${product.price.toFixed(2)}<span>/month</span></div>
+                    <ul class="features-list">
+                        ${product.features.map(f => `<li>${f}</li>`).join('')}
+                    </ul>
+                    <button class="buy-btn" onclick="openCheckout(${product.id})">Buy Now</button>
+                </div>
+            `).join('');
+        }
+
+        function openCheckout(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            currentDiscount = 0;
+            
+            document.getElementById('checkoutProductInfo').innerHTML = `
+                <div style="background: rgba(255,215,0,0.1); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid var(--gold);">
+                    <strong>${currentProduct.icon} ${currentProduct.name}</strong><br>
+                    <span style="color: var(--text-secondary);">${currentProduct.description}</span>
+                </div>
+            `;
+            
+            updatePrices();
+            document.getElementById('checkoutModal').style.display = 'flex';
+            document.getElementById('promoInput').value = '';
+            document.getElementById('promoMessage').style.display = 'none';
+            document.getElementById('discountRow').style.display = 'none';
+            
+            // Reset payment display
+            selectPayment('btc');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        function selectPayment(method) {
+            currentPayment = method;
+            document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+            event.target.closest('.payment-option').classList.add('selected');
+            
+            const details = document.getElementById('paymentDetails');
+            const label = document.getElementById('paymentLabel');
+            const address = document.getElementById('paymentAddress');
+            
+            const payment = paymentAddresses[method];
+            label.textContent = payment.label;
+            
+            if (payment.isPayPal) {
+                address.innerHTML = `<a href="https://paypal.me/${payment.address}" target="_blank" style="color: var(--accent);">${payment.address}</a>`;
+            } else {
+                address.textContent = payment.address;
+            }
+            
+            details.style.display = 'block';
+        }
+
+        function applyPromo() {
+            const code = document.getElementById('promoInput').value.toUpperCase();
+            const promo = promoCodes.find(p => p.code === code && !p.used);
+            
+            if (promo) {
+                currentDiscount = promo.discount;
+                document.getElementById('promoMessage').textContent = `${promo.discount}% discount applied!`;
+                document.getElementById('promoMessage').style.color = 'var(--success)';
+                document.getElementById('promoMessage').style.display = 'block';
+                updatePrices();
+                showToast('Promo code applied successfully!');
+            } else {
+                document.getElementById('promoMessage').textContent = 'Invalid or used code';
+                document.getElementById('promoMessage').style.color = 'var(--danger)';
+                document.getElementById('promoMessage').style.display = 'block';
+                currentDiscount = 0;
+                updatePrices();
+            }
+        }
+
+        function updatePrices() {
+            const subtotal = currentProduct ? currentProduct.price : 0;
+            const discount = subtotal * (currentDiscount / 100);
+            const total = subtotal - discount;
+            
+            document.getElementById('subtotalPrice').textContent = `€${subtotal.toFixed(2)}`;
+            document.getElementById('totalPrice').textContent = `€${total.toFixed(2)}`;
+            
+            if (discount > 0) {
+                document.getElementById('discountRow').style.display = 'flex';
+                document.getElementById('discountAmount').textContent = `-€${discount.toFixed(2)}`;
+            } else {
+                document.getElementById('discountRow').style.display = 'none';
+            }
+        }
+
+        function submitOrder() {
+            const email = document.getElementById('customerEmail').value;
+            if (!email || !email.includes('@')) {
+                showToast('Please enter a valid email address', 'error');
+                return;
+            }
+
+            const order = {
+                id: Date.now(),
+                product: currentProduct,
+                email: email,
+                payment: currentPayment,
+                amount: parseFloat(document.getElementById('totalPrice').textContent.replace('€', '')),
+                status: 'pending',
+                date: new Date().toLocaleString(),
+                promoUsed: currentDiscount > 0
+            };
+
+            orders.push(order);
+            localStorage.setItem('plikiausOrders', JSON.stringify(orders));
+            
+            if (currentDiscount > 0) {
+                const code = document.getElementById('promoInput').value.toUpperCase();
+                const promo = promoCodes.find(p => p.code === code);
+                if (promo) promo.used = true;
+                localStorage.setItem('plikiausPromos', JSON.stringify(promoCodes));
+            }
+
+            closeCheckout();
+            showToast('Order submitted! Check your email after admin confirmation.');
+            updateStats();
+            if (isAdmin) renderOrders();
+        }
+
+        function toggleAdmin() {
+            isAdmin = !isAdmin;
+            const panel = document.getElementById('adminPanel');
+            
+            if (isAdmin) {
+                const pass = prompt('Enter admin password:');
+                if (pass !== 'plikiaus123') {
+                    isAdmin = false;
+                    showToast('Incorrect password', 'error');
+                    return;
+                }
+                panel.style.display = 'block';
+                panel.scrollIntoView({ behavior: 'smooth' });
+                renderOrders();
+                renderProductEditor();
+                updateAdminStats();
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.admin-section').forEach(el => el.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(`${tab}-section`).classList.add('active');
+            
+            if (tab === 'stats') updateAdminStats();
+            if (tab === 'promo') renderActivePromos();
+        }
+
+        function renderOrders() {
+            const list = document.getElementById('ordersList');
+            if (orders.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-secondary); text-align: center;">No orders yet</p>';
+                return;
+            }
+            
+            list.innerHTML = orders.slice().reverse().map(order => `
+                <div class="order-item ${order.status}">
+                    <div class="order-info">
+                        <h4>${order.product.icon} ${order.product.name} - €${order.amount.toFixed(2)}</h4>
+                        <p>📧 ${order.email} | 💳 ${order.payment.toUpperCase()} | 📅 ${order.date}</p>
+                        <p>Status: <span style="color: ${order.status === 'confirmed' ? 'var(--success)' : 'var(--warning)'}">${order.status.toUpperCase()}</span></p>
+                    </div>
+                    <div class="order-actions">
+                        ${order.status === 'pending' ? `
+                            <button class="btn-confirm" onclick="confirmOrder(${order.id})">Confirm</button>
+                        ` : ''}
+                        <button class="btn-delete" onclick="deleteOrder(${order.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function confirmOrder(id) {
+            const order = orders.find(o => o.id === id);
+            if (order) {
+                order.status = 'confirmed';
+                localStorage.setItem('plikiausOrders', JSON.stringify(orders));
+                renderOrders();
+                updateAdminStats();
+                showToast(`Order confirmed! Product sent to ${order.email}`);
+            }
+        }
+
+        function deleteOrder(id) {
+            if (confirm('Delete this order?')) {
+                orders = orders.filter(o => o.id !== id);
+                localStorage.setItem('plikiausOrders', JSON.stringify(orders));
+                renderOrders();
+                updateAdminStats();
+            }
+        }
+
+        function renderProductEditor() {
+            const editor = document.getElementById('productEditor');
+            editor.innerHTML = products.map((p, index) => `
+                <div class="editor-card">
+                    <h3>${p.icon} ${p.name}</h3>
+                    <div style="display: grid; gap: 1rem;">
+                        <div>
+                            <label>Price (€):</label>
+                            <input type="number" step="0.01" id="edit-price-${index}" value="${p.price}" style="width: 100%; padding: 0.5rem; background: rgba(0,0,0,0.3); border: 1px solid var(--gold); color: white; border-radius: 5px;">
+                        </div>
+                        <button class="buy-btn" onclick="saveProduct(${index})">Save Changes</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveProduct(index) {
+            products[index].price = parseFloat(document.getElementById(`edit-price-${index}`).value);
+            renderProducts();
+            showToast('Product updated!');
+        }
+
+        function generatePromoCode() {
+            const discount = document.getElementById('discountAmount').value;
+            const code = 'PLI' + Math.random().toString(36).substring(2, 8).toUpperCase();
+            
+            promoCodes.push({
+                code: code,
+                discount: parseInt(discount),
+                used: false,
+                created: new Date().toLocaleDateString()
+            });
+            
+            localStorage.setItem('plikiausPromos', JSON.stringify(promoCodes));
+            
+            document.getElementById('generatedCode').textContent = code;
+            document.getElementById('generatedCode').style.display = 'block';
+            showToast(`Promo code ${code} generated!`);
+            renderActivePromos();
+        }
+
+        function renderActivePromos() {
+            const container = document.getElementById('activePromos');
+            const active = promoCodes.filter(p => !p.used);
+            
+            if (active.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary);">No active promo codes</p>';
+                return;
+            }
+            
+            container.innerHTML = '<h4 style="margin-bottom: 1rem; color: var(--gold);">Active Codes:</h4>' + 
+                active.map(p => `
+                    <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 5px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,215,0,0.2);">
+                        <span style="font-family: monospace; color: var(--gold); font-size: 1.2rem;">${p.code}</span>
+                        <span style="color: var(--success); font-weight: bold;">${p.discount}% OFF</span>
+                    </div>
+                `).join('');
+        }
+
+        function updateAdminStats() {
+            const total = orders.filter(o => o.status === 'confirmed').reduce((sum, o) => sum + o.amount, 0);
+            const pending = orders.filter(o => o.status === 'pending').length;
+            const completed = orders.filter(o => o.status === 'confirmed').length;
+            
+            document.getElementById('totalRevenue').textContent = `€${total.toFixed(2)}`;
+            document.getElementById('pendingOrders').textContent = pending;
+            document.getElementById('completedOrders').textContent = completed;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show' + (type === 'error' ? ' error' : '');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function updateStats() {
+            const uniqueCustomers = new Set(orders.map(o => o.email)).size;
+            if (uniqueCustomers > 0) {
+                document.querySelector('.stat-number').textContent = uniqueCustomers + '+';
+            }
+        }
+
+        function showSection(section) {
+            if (section === 'store') {
+                document.getElementById('store').scrollIntoView({ behavior: 'smooth' });
+            } else if (section === 'faq') {
+                alert('FAQ Section:\n\n• All products are shared accounts\n• Warranty until end of subscription period\n• Delivery within 24h after payment confirmation\n• Join Discord for instant support\n• Money-back guarantee if not working\n• Max price: €2.00 for all subscriptions');
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('checkoutModal');
+            if (event.target === modal) {
+                closeCheckout();
+            }
+        }
+    </script>
+</body>
+</html>
